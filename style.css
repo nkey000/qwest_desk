@@ -1,0 +1,935 @@
+/* ==========================================================================
+   Доска квестов — RPG Pomodoro
+   Все цвета тем заданы через CSS-переменные на body[data-theme].
+   ========================================================================== */
+
+/* ЗАГЛУШКА: заменить на изображение из папки assets/ */
+/* background-image: url('assets/board-bg.jpg'); */
+/* ЗАГЛУШКА: заменить на изображение из папки assets/ */
+/* background-image: url('assets/parchment.jpg'); */
+/* ЗАГЛУШКА: заменить на изображение из папки assets/ */
+/* background-image: url('assets/wood-frame.jpg'); */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, 'Palatino Linotype', 'Times New Roman', serif;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(0, 0, 0, .15) 0 2px,
+    transparent 2px 90px
+  );
+  line-height: 1.45;
+}
+
+body[data-theme="tavern"] {
+  --bg: #241609;
+  --board: #C4854C;
+  --card: #EFE3C0;
+  --text: #2B2118;
+  --text-header: #F1E4C3;
+  --accent: #E0B84C;
+  --border: #5A3A22;
+  --btn-bg: #6B4423;
+  --btn-text: #F5EEDB;
+  --danger: #9B2226;
+  --success: #3E6B3E;
+}
+
+body[data-theme="parchment"] {
+  --bg: #F5EEDB;
+  --board: #EADFC3;
+  --card: #FFF9EA;
+  --text: #2B2118;
+  --text-header: #4A3826;
+  --accent: #A87B2D;
+  --border: #C9B68C;
+  --btn-bg: #8A6A3F;
+  --btn-text: #FFF9EA;
+  --danger: #9B2226;
+  --success: #3E6B3E;
+}
+
+body[data-theme="amethyst"] {
+  --bg: #1D152B;
+  --board: #2A1F3D;
+  --card: #332747;
+  --text: #EFE6D8;
+  --text-header: #EFE6D8;
+  --accent: #E0B84C;
+  --border: #4A3B66;
+  --btn-bg: #4A3B66;
+  --btn-text: #F2E9D8;
+  --danger: #B34747;
+  --success: #6FA06F;
+}
+
+body[data-theme="emerald"] {
+  --bg: #12241D;
+  --board: #1B3329;
+  --card: #234034;
+  --text: #EDE6D2;
+  --text-header: #EDE6D2;
+  --accent: #D4AF37;
+  --border: #35594A;
+  --btn-bg: #35594A;
+  --btn-text: #F2E9D8;
+  --danger: #B34747;
+  --success: #7FB07F;
+}
+
+h1, h2, h3, legend {
+  letter-spacing: .5px;
+  font-variant: small-caps;
+  margin: 0 0 .4em;
+}
+
+p {
+  margin: .35em 0;
+}
+
+button,
+input,
+textarea,
+output {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: .55rem .65rem;
+  color: var(--text);
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 4px;
+}
+
+textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ЗАГЛУШКА: заменить на изображение из папки assets/ */
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Деревянные таблички-кнопки */
+.wood-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding: .5rem .85rem;
+  color: var(--btn-text);
+  background: var(--btn-bg);
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .35);
+  text-align: center;
+}
+
+.wood-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.primary-btn {
+  border-color: var(--accent);
+}
+
+.danger-btn {
+  background: var(--danger);
+}
+
+.small-btn {
+  padding: .35rem .6rem;
+  font-size: .9rem;
+}
+
+.icon-btn {
+  padding: .45rem;
+}
+
+/* ==========================================================================
+   Шапка
+   ========================================================================== */
+
+.app-header {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  color: var(--text-header);
+  background-color: var(--border);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(0, 0, 0, .18) 0 2px,
+    transparent 2px 70px
+  );
+  border-bottom: 4px solid var(--accent);
+}
+
+.header-left,
+.header-center,
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.header-left {
+  position: relative;
+  padding-left: 2.2rem;
+}
+
+.header-title-block h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.active-title {
+  margin: 0;
+  opacity: .9;
+}
+
+.header-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* ЗАГЛУШКА: заменить на изображение из папки assets/ */
+.decor-candle {
+  position: absolute;
+  left: 0;
+  bottom: .2rem;
+  width: 22px;
+  height: 52px;
+}
+
+/* ЗАГЛУШКА: заменить на изображение из папки assets/ */
+.candle-wax {
+  position: absolute;
+  bottom: 0;
+  left: 4px;
+  width: 14px;
+  height: 34px;
+  background: linear-gradient(#F5EEDB, #D9C9A3);
+  border-radius: 3px 3px 2px 2px;
+  border: 1px solid #5A3A22;
+}
+
+/* ЗАГЛУШКА: заменить на изображение из папки assets/ */
+.candle-flame {
+  position: absolute;
+  top: 0;
+  left: 6px;
+  width: 10px;
+  height: 18px;
+  background: radial-gradient(ellipse at center, #FFF3B0 0%, #E0B84C 55%, rgba(224, 184, 76, 0) 75%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  transform-origin: center bottom;
+  animation: candle-flicker 1.6s ease-in-out infinite;
+}
+
+@keyframes candle-flicker {
+  0%, 100% { opacity: .9; transform: scale(1); }
+  50% { opacity: .65; transform: scale(.9, 1.08); }
+}
+
+/* ЗАГЛУШКА: заменить на изображение из папки assets/ */
+.icon-logo {
+  width: 48px;
+  height: 48px;
+  flex: none;
+}
+
+/* ЗАГЛУШКА: заменить на изображение из папки assets/ */
+.icon-coin {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  color: var(--accent);
+}
+
+/* ЗАГЛУШКА: заменить на изображение из папки assets/ */
+.icon-lute {
+  width: 26px;
+  height: 26px;
+  color: var(--btn-text);
+}
+
+.lute-slash {
+  display: none;
+}
+
+body.music-on .lute-slash {
+  display: block;
+}
+
+.coin-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .35rem .65rem;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .2);
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.coin-counter.pulse {
+  animation: coin-pulse 300ms ease-out;
+}
+
+@keyframes coin-pulse {
+  0% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* ЗАГЛУШКА: заменить на изображение из папки assets/ */
+.avatar-character {
+  width: 84px;
+  height: 112px;
+  flex: none;
+}
+
+/* ЗАГЛУШКА: заменить на изображение из папки assets/ */
+.avatar-helmet,
+.avatar-cloak,
+.avatar-amulet,
+.avatar-sword {
+  display: none;
+}
+
+.avatar-character.gear_helmet .avatar-helmet,
+.avatar-character.gear_cloak .avatar-cloak,
+.avatar-character.gear_amulet .avatar-amulet,
+.avatar-character.gear_sword .avatar-sword {
+  display: inline;
+}
+
+.music-frame {
+  width: 0;
+  height: 0;
+  position: absolute;
+  opacity: 0;
+  border: 0;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Основная композиция
+   ========================================================================== */
+
+.app-main {
+  width: min(1280px, 100%);
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+  gap: 1.25rem;
+  align-items: start;
+  margin-top: 1.25rem;
+}
+
+/* Пробковая доска в деревянной раме */
+.board-frame {
+  position: relative;
+  background-color: var(--board);
+  background-image: radial-gradient(rgba(0, 0, 0, .10) 1px, transparent 1.4px);
+  background-size: 7px 7px;
+  border: 10px solid var(--border);
+  border-radius: 6px;
+  padding: 1.1rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+}
+
+/* ЗАГЛУШКА: заменить на изображение из папки assets/ */
+.corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--accent);
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+}
+
+.corner-tl { top: 2px; left: 2px; border-top-width: 3px; border-left-width: 3px; }
+.corner-tr { top: 2px; right: 2px; border-top-width: 3px; border-right-width: 3px; }
+.corner-bl { bottom: 2px; left: 2px; border-bottom-width: 3px; border-left-width: 3px; }
+.corner-br { bottom: 2px; right: 2px; border-bottom-width: 3px; border-right-width: 3px; }
+
+/* ==========================================================================
+   Зона Б: активный квест
+   ========================================================================== */
+
+.active-panel {
+  background-color: var(--card);
+  background-image: none;
+  color: var(--text);
+  padding-top: 2.4rem;
+}
+
+.active-panel.golden-frame {
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 18px 4px rgba(224, 184, 76, .45);
+  animation: golden-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes golden-glow {
+  0%, 100% { box-shadow: 0 0 18px 4px rgba(224, 184, 76, .45); }
+  50% { box-shadow: 0 0 26px 8px rgba(224, 184, 76, .6); }
+}
+
+.demo-toggle {
+  position: absolute;
+  top: .6rem;
+  right: .8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .9rem;
+  z-index: 2;
+}
+
+.demo-toggle input {
+  width: auto;
+}
+
+.active-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  padding-right: 12rem;
+}
+
+.active-head h2 {
+  margin: 0;
+}
+
+.active-difficulty {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.lore {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.italic {
+  font-style: italic;
+}
+
+.timer-display {
+  margin: .75rem 0;
+  text-align: center;
+  font-size: clamp(40px, 6vw, 64px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 2px;
+}
+
+.progress-track {
+  height: 12px;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .15);
+  overflow: hidden;
+}
+
+/* ЗАГЛУШКА: заменить на изображение из папки assets/ */
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+}
+
+.active-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: 1rem;
+}
+
+.expired-badge {
+  display: inline-block;
+  margin: .4rem 0;
+  padding: .25rem .6rem;
+  color: var(--btn-text);
+  background: var(--danger);
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.empty-state {
+  padding: 1rem;
+  text-align: center;
+  opacity: .85;
+  font-style: italic;
+}
+
+/* ==========================================================================
+   Форма создания квеста
+   ========================================================================== */
+
+.quest-form-panel {
+  color: var(--text);
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.field > label,
+.field > legend {
+  display: block;
+  margin-bottom: .35rem;
+  font-weight: bold;
+}
+
+.difficulty-field {
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  padding: .75rem;
+  margin: 0 0 1rem;
+}
+
+.difficulty-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.difficulty-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .25rem .45rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--card);
+}
+
+.difficulty-options input {
+  width: auto;
+}
+
+.reward-preview {
+  display: block;
+  margin-top: .5rem;
+  font-weight: bold;
+}
+
+.quick-minutes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-top: .5rem;
+}
+
+.create-btn {
+  width: 100%;
+}
+
+.form-error {
+  margin-top: .6rem;
+  padding: .5rem .65rem;
+  color: var(--btn-text);
+  background: var(--danger);
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   Доска объявлений
+   ========================================================================== */
+
+.board-tabs,
+.shop-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 1rem;
+}
+
+.tab-btn[aria-selected="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent) inset;
+}
+
+.quest-list {
+  display: grid;
+  gap: 1rem;
+}
+
+/* Пергаментная карточка */
+.quest-card {
+  position: relative;
+  padding: 1.1rem 1rem .9rem;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .3);
+  animation: card-in 200ms ease-out;
+}
+
+.quest-card:nth-child(odd) {
+  transform: rotate(-.6deg);
+}
+
+.quest-card:nth-child(even) {
+  transform: rotate(.5deg);
+}
+
+.quest-card:hover {
+  transform: rotate(0deg) translateY(-2px);
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ЗАГЛУШКА: заменить на изображение из папки assets/ */
+.quest-card::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #F5EEDB, #B8860B 60%, #5A3A22);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .5);
+}
+
+.quest-card h3 {
+  margin: 0 52px .4rem 0;
+  overflow-wrap: anywhere;
+}
+
+.quest-meta {
+  margin: .5rem 0;
+  font-size: .95rem;
+}
+
+.quest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: .75rem;
+}
+
+/* ЗАГЛУШКА: заменить на изображение из папки assets/ */
+.badge-difficulty {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  color: #F5EEDB;
+  font-size: 11px;
+  letter-spacing: -1px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, .4);
+  user-select: none;
+}
+
+.quest-card > .badge-difficulty {
+  position: absolute;
+  top: .7rem;
+  right: .7rem;
+}
+
+.badge-difficulty[data-difficulty="routine"] { background: #7A9B76; }
+.badge-difficulty[data-difficulty="easy"] { background: #3E6B3E; }
+.badge-difficulty[data-difficulty="medium"] { background: #B07A2A; }
+.badge-difficulty[data-difficulty="hard"] { background: #8B3A3A; }
+.badge-difficulty[data-difficulty="boss"] { background: #9B2226; }
+
+.completed-list {
+  display: grid;
+  gap: .6rem;
+}
+
+.completed-item {
+  padding: .7rem .85rem;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+
+.completed-item h3 {
+  margin: 0 0 .25rem;
+  font-size: 1.05rem;
+}
+
+.completed-meta {
+  font-size: .92rem;
+}
+
+/* ==========================================================================
+   Модальные окна
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, .6);
+}
+
+.modal-dialog {
+  width: min(640px, 100%);
+  max-height: 88vh;
+  overflow: auto;
+  background-color: var(--card);
+  background-image: none;
+  color: var(--text);
+}
+
+.wide-modal {
+  width: min(820px, 100%);
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: .75rem;
+}
+
+.modal-header h2 {
+  margin: 0;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: .85rem;
+}
+
+#honor-text {
+  min-height: 120px;
+}
+
+.shop-list {
+  display: grid;
+  gap: .75rem;
+}
+
+.shop-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .5rem 1rem;
+  align-items: center;
+  padding: .75rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, .06);
+}
+
+.shop-item-info h3 {
+  margin: 0 0 .2rem;
+  font-size: 1.05rem;
+}
+
+.shop-item-desc {
+  margin: 0 0 .35rem;
+  font-size: .92rem;
+}
+
+.shop-price {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  font-weight: bold;
+}
+
+.basic-block {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--border);
+}
+
+.achievements-list,
+.history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .6rem;
+}
+
+.achievement-item {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  padding: .65rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.achievement-item.locked {
+  opacity: .55;
+  filter: grayscale(1);
+}
+
+/* ЗАГЛУШКА: заменить на изображение из папки assets/ */
+.achievement-check {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.achievement-item.unlocked .achievement-check {
+  color: var(--btn-text);
+  background: var(--success);
+}
+
+.history-list {
+  max-height: 55vh;
+  overflow: auto;
+}
+
+.history-item {
+  padding: .55rem .7rem;
+  border-bottom: 1px dashed var(--border);
+  overflow-wrap: anywhere;
+}
+
+.history-item.income { color: var(--success); }
+.history-item.expense { color: var(--danger); }
+
+/* ==========================================================================
+   Тосты
+   ========================================================================== */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%);
+  z-index: 200;
+  max-width: min(560px, calc(100% - 2rem));
+  padding: .7rem 1rem;
+  border-radius: 4px;
+  color: var(--btn-text);
+  background: var(--success);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .4);
+  text-align: center;
+}
+
+.toast.error { background: var(--danger); }
+.toast.achievement { background: var(--accent); }
+
+/* ==========================================================================
+   Адаптив
+   ========================================================================== */
+
+@media (max-width: 899px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .header-left,
+  .header-center,
+  .header-actions {
+    justify-content: center;
+  }
+
+  .active-head {
+    padding-right: 0;
+  }
+
+  .demo-toggle {
+    position: static;
+    margin-bottom: .75rem;
+  }
+
+  .shop-item {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .quest-card,
+  .quest-card:nth-child(odd),
+  .quest-card:nth-child(even),
+  .quest-card:hover {
+    transform: none !important;
+  }
+}

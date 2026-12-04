@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Доска квестов</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-theme="tavern">
+  <!-- ЗАГЛУШКА: заменить на изображение из папки assets/ -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="symbol-coin" viewBox="0 0 32 32">
+        <circle cx="16" cy="16" r="14" fill="currentColor" stroke="#5A3A22" stroke-width="2"/>
+        <path d="M9 19 L11 12 L14 16 L16 10 L18 16 L21 12 L23 19 Z" fill="#5A3A22"/>
+        <rect x="9" y="20" width="14" height="3" rx="1" fill="#5A3A22"/>
+      </symbol>
+      <symbol id="symbol-lute" viewBox="0 0 32 32">
+        <path d="M20 4 L28 12 L24 16 L20 12 Z" fill="currentColor"/>
+        <rect x="18" y="8" width="3" height="14" rx="1" transform="rotate(-45 19.5 15)" fill="currentColor"/>
+        <ellipse cx="12" cy="21" rx="8" ry="7" fill="currentColor"/>
+        <circle cx="12" cy="21" r="2.5" fill="#2B2118"/>
+        <path d="M8 18 L16 24 M8 24 L16 18" stroke="#2B2118" stroke-width="1"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="app-header">
+    <div class="header-left">
+      <!-- ЗАГЛУШКА: заменить на изображение из папки assets/ -->
+      <div class="decor-candle" aria-hidden="true">
+        <div class="candle-flame"></div>
+        <div class="candle-wax"></div>
+      </div>
+      <!-- ЗАГЛУШКА: заменить на изображение из папки assets/ -->
+      <svg class="icon-logo" viewBox="0 0 48 48" role="img" aria-label="Эмблема щит">
+        <path d="M24 4 L40 10 V24 C40 34 32 40 24 44 C16 40 8 34 8 24 V10 Z" fill="var(--accent)" stroke="var(--border)" stroke-width="3"/>
+        <path d="M24 12 V34 M16 20 H32" stroke="var(--border)" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <div class="header-title-block">
+        <h1>Доска квестов</h1>
+        <p id="active-title" class="active-title">Новичок таверны</p>
+      </div>
+    </div>
+
+    <div class="header-center">
+      <!-- ЗАГЛУШКА: заменить на изображение из папки assets/ -->
+      <svg id="avatar-character" class="avatar-character" viewBox="0 0 120 160" role="img" aria-label="Кукла персонажа">
+        <g class="avatar-cloak">
+          <path d="M35 55 L20 140 L100 140 L85 55 Z" fill="#6B2D2D" stroke="#2B2118" stroke-width="2"/>
+        </g>
+        <g class="avatar-base">
+          <rect x="45" y="120" width="12" height="28" fill="#4A3B32"/>
+          <rect x="63" y="120" width="12" height="28" fill="#4A3B32"/>
+          <path d="M38 60 L82 60 L88 122 L32 122 Z" fill="#7A6A55" stroke="#2B2118" stroke-width="2"/>
+          <rect x="30" y="62" width="10" height="45" rx="4" fill="#7A6A55"/>
+          <rect x="80" y="62" width="10" height="45" rx="4" fill="#7A6A55"/>
+          <circle cx="60" cy="40" r="18" fill="#D9B38C" stroke="#2B2118" stroke-width="2"/>
+          <path d="M48 38 Q60 30 72 38" stroke="#2B2118" stroke-width="2" fill="none"/>
+          <circle cx="54" cy="42" r="2" fill="#2B2118"/>
+          <circle cx="66" cy="42" r="2" fill="#2B2118"/>
+        </g>
+        <g class="avatar-helmet">
+          <path d="M40 38 Q40 16 60 16 Q80 16 80 38 L80 46 L40 46 Z" fill="#B8B8C0" stroke="#2B2118" stroke-width="2"/>
+          <rect x="44" y="38" width="32" height="6" fill="#2B2118"/>
+          <path d="M60 16 V46" stroke="#E0B84C" stroke-width="2"/>
+        </g>
+        <g class="avatar-amulet">
+          <path d="M50 60 Q60 75 70 60" stroke="#E0B84C" stroke-width="2" fill="none"/>
+          <circle cx="60" cy="76" r="6" fill="#9B2226" stroke="#E0B84C" stroke-width="2"/>
+        </g>
+        <g class="avatar-sword">
+          <rect x="94" y="55" width="5" height="60" fill="#C0C0C8" stroke="#2B2118" stroke-width="1"/>
+          <rect x="88" y="112" width="17" height="5" fill="#E0B84C"/>
+          <rect x="94" y="117" width="5" height="14" fill="#5A3A22"/>
+          <path d="M94 55 L96.5 45 L99 55 Z" fill="#C0C0C8"/>
+        </g>
+      </svg>
+      <div id="coin-counter" class="coin-counter">
+        <!-- ЗАГЛУШКА: заменить на изображение из папки assets/ -->
+        <svg class="icon-coin" viewBox="0 0 32 32" aria-hidden="true"><use href="#symbol-coin"></use></svg>
+        <span id="coin-text">Монеты: 0</span>
+      </div>
+      <button type="button" id="music-toggle" class="wood-btn icon-btn" aria-label="Включить таверную музыку" aria-pressed="false">
+        <!-- ЗАГЛУШКА: заменить на изображение из папки assets/ -->
+        <svg class="icon-lute" viewBox="0 0 32 32" aria-hidden="true">
+          <use href="#symbol-lute"></use>
+          <line class="lute-slash" x1="4" y1="4" x2="28" y2="28" stroke="var(--danger)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="header-actions" aria-label="Действия">
+      <button type="button" id="open-shop" class="wood-btn">Лавка апгрейдов</button>
+      <button type="button" id="open-achievements" class="wood-btn">Достижения</button>
+      <button type="button" id="open-history" class="wood-btn">Журнал монет</button>
+      <button type="button" id="export-json" class="wood-btn">Сохранить в JSON</button>
+      <button type="button" id="import-json" class="wood-btn">Загрузить из JSON</button>
+      <input type="file" id="import-file" accept=".json,application/json" hidden>
+    </nav>
+    <iframe id="music-frame" class="music-frame" title="Таверная музыка" aria-hidden="true" tabindex="-1" allow="autoplay"></iframe>
+  </header>
+
+  <main class="app-main">
+    <section id="active-panel" class="active-panel board-frame" aria-label="Активный квест">
+      <span class="corner corner-tl" aria-hidden="true"></span>
+      <span class="corner corner-tr" aria-hidden="true"></span>
+      <span class="corner corner-bl" aria-hidden="true"></span>
+      <span class="corner corner-br" aria-hidden="true"></span>
+      <label class="demo-toggle">
+        <input type="checkbox" id="demo-mode">
+        <span>Демо-режим (5 сек)</span>
+      </label>
+      <p id="active-empty" class="empty-state">Активного квеста нет. Выберите задачу на доске ниже</p>
+      <div id="active-details" class="active-details" hidden>
+        <div class="active-head">
+          <h2 id="active-title-text"></h2>
+          <div class="active-difficulty">
+            <!-- ЗАГЛУШКА: заменить на изображение из папки assets/ -->
+            <span id="active-seal" class="badge-difficulty"></span>
+            <span id="active-difficulty-label"></span>
+          </div>
+        </div>
+        <p id="active-lore" class="lore italic"></p>
+        <span id="expired-badge" class="expired-badge" hidden>Время вышло!</span>
+        <div id="timer-display" class="timer-display">00:00:00</div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <div class="active-actions">
+          <button type="button" id="pause-btn" class="wood-btn">Пауза</button>
+          <button type="button" id="submit-btn" class="wood-btn primary-btn"></button>
+          <button type="button" id="cancel-btn" class="wood-btn danger-btn">Отменить (вернуть на доску)</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="content-grid">
+      <section class="quest-form-panel board-frame" aria-label="Создание квеста">
+        <span class="corner corner-tl" aria-hidden="true"></span>
+        <span class="corner corner-tr" aria-hidden="true"></span>
+        <span class="corner corner-bl" aria-hidden="true"></span>
+        <span class="corner corner-br" aria-hidden="true"></span>
+        <form id="quest-form" novalidate>
+          <div class="field">
+            <label for="quest-title">Название квеста</label>
+            <input type="text" id="quest-title" maxlength="80" placeholder="Например: Найти пропавшую бочку эля" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="quest-lore">Свиток сценария (Лор)</label>
+            <textarea id="quest-lore" maxlength="1000" placeholder="Легенда квеста (необязательно)"></textarea>
+            <button type="button" id="lore-random" class="wood-btn small-btn">🎲 Бросить кости судьбы</button>
+          </div>
+          <fieldset class="field difficulty-field">
+            <legend>Сложность</legend>
+            <div class="difficulty-options">
+              <label><input type="radio" name="difficulty" value="routine" checked><span>Рутина</span></label>
+              <label><input type="radio" name="difficulty" value="easy"><span>Легкий</span></label>
+              <label><input type="radio" name="difficulty" value="medium"><span>Средний</span></label>
+              <label><input type="radio" name="difficulty" value="hard"><span>Сложный</span></label>
+              <label><input type="radio" name="difficulty" value="boss"><span>Босс</span></label>
+            </div>
+            <output id="reward-preview" class="reward-preview">Награда: 10 монет</output>
+          </fieldset>
+          <div class="field">
+            <label for="quest-minutes">Длительность (минуты)</label>
+            <input type="number" id="quest-minutes" min="1" max="999" step="1" value="25">
+            <div class="quick-minutes">
+              <button type="button" class="wood-btn small-btn" data-minutes="25">25 мин</button>
+              <button type="button" class="wood-btn small-btn" data-minutes="50">50 мин</button>
+              <button type="button" class="wood-btn small-btn" data-minutes="60">1 час</button>
+              <button type="button" class="wood-btn small-btn" data-minutes="120">2 часа</button>
+            </div>
+          </div>
+          <button type="submit" class="wood-btn primary-btn create-btn">Создать квест</button>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section class="quest-board board-frame" aria-label="Доска объявлений">
+        <span class="corner corner-tl" aria-hidden="true"></span>
+        <span class="corner corner-tr" aria-hidden="true"></span>
+        <span class="corner corner-bl" aria-hidden="true"></span>
+        <span class="corner corner-br" aria-hidden="true"></span>
+        <div class="board-tabs" role="tablist" aria-label="Вкладки доски">
+          <button type="button" id="tab-available" class="wood-btn tab-btn" role="tab" aria-selected="true" aria-controls="panel-available" data-tab="available">Доступные квесты</button>
+          <button type="button" id="tab-completed" class="wood-btn tab-btn" role="tab" aria-selected="false" aria-controls="panel-completed" data-tab="completed" tabindex="-1">Выполненные</button>
+          <button type="button" id="tab-trash" class="wood-btn tab-btn" role="tab" aria-selected="false" aria-controls="panel-trash" data-tab="trash" tabindex="-1">Корзина</button>
+        </div>
+        <div id="panel-available" class="tab-panel" role="tabpanel" aria-labelledby="tab-available">
+          <div id="available-list" class="quest-list"></div>
+          <p id="available-empty" class="empty-state" hidden>На доске пока нет квестов. Создайте свой первый квест в форме слева</p>
+        </div>
+        <div id="panel-completed" class="tab-panel" role="tabpanel" aria-labelledby="tab-completed" hidden>
+          <div id="completed-list" class="completed-list"></div>
+          <p id="completed-empty" class="empty-state" hidden>Вы еще не выполнили ни одного квеста</p>
+        </div>
+        <div id="panel-trash" class="tab-panel" role="tabpanel" aria-labelledby="tab-trash" hidden>
+          <button type="button" id="clear-trash" class="wood-btn danger-btn" hidden>Очистить корзину</button>
+          <div id="trash-list" class="quest-list"></div>
+          <p id="trash-empty" class="empty-state" hidden>Корзина пуста. Удаленные квесты будут попадать сюда</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <section id="modal-honor" class="modal-dialog board-frame" role="dialog" aria-modal="true" aria-labelledby="honor-title" hidden>
+      <span class="corner corner-tl" aria-hidden="true"></span>
+      <span class="corner corner-tr" aria-hidden="true"></span>
+      <span class="corner corner-bl" aria-hidden="true"></span>
+      <span class="corner corner-br" aria-hidden="true"></span>
+      <h2 id="honor-title">Ты ТОЧНО выполнил квест? Вселенная обидится, если ты пытаешься ее обмануть.</h2>
+      <textarea id="honor-text" maxlength="500" placeholder="Опиши, как ты разделался с этой тварью (или как закрыл задачу)..."></textarea>
+      <div class="modal-actions">
+        <button type="button" id="honor-confirm" class="wood-btn primary-btn">Клянусь честью!</button>
+        <button type="button" id="honor-cancel" class="wood-btn danger-btn">Сбежать с поля боя</button>
+        <button type="button" class="wood-btn modal-close">Закрыть</button>
+      </div>
+    </section>
+
+    <section id="modal-shop" class="modal-dialog board-frame wide-modal" role="dialog" aria-modal="true" aria-labelledby="shop-title" hidden>
+      <span class="corner corner-tl" aria-hidden="true"></span>
+      <span class="corner corner-tr" aria-hidden="true"></span>
+      <span class="corner corner-bl" aria-hidden="true"></span>
+      <span class="corner corner-br" aria-hidden="true"></span>
+      <div class="modal-header">
+        <h2 id="shop-title">Лавка апгрейдов</h2>
+        <button type="button" class="wood-btn modal-close">Закрыть</button>
+      </div>
+      <div class="shop-tabs" role="tablist" aria-label="Вкладки лавки">
+        <button type="button" id="shop-tab-upgrades" class="wood-btn tab-btn" role="tab" aria-selected="true" aria-controls="shop-panel-upgrades" data-shop-tab="upgrades">Темы и Улучшения</button>
+        <button type="button" id="shop-tab-gear" class="wood-btn tab-btn" role="tab" aria-selected="false" aria-controls="shop-panel-gear" data-shop-tab="gear" tabindex="-1">Гардероб (Шмотки)</button>
+      </div>
+      <div id="shop-panel-upgrades" class="shop-panel" role="tabpanel" aria-labelledby="shop-tab-upgrades">
+        <div id="shop-upgrades-list" class="shop-list"></div>
+      </div>
+      <div id="shop-panel-gear" class="shop-panel" role="tabpanel" aria-labelledby="shop-tab-gear" hidden>
+        <div id="shop-gear-list" class="shop-list"></div>
+      </div>
+      <div class="basic-block">
+        <h3>Базовое (бесплатно)</h3>
+        <div id="shop-basic-list" class="shop-list"></div>
+      </div>
+    </section>
+
+    <section id="modal-achievements" class="modal-dialog board-frame" role="dialog" aria-modal="true" aria-labelledby="achievements-title" hidden>
+      <span class="corner corner-tl" aria-hidden="true"></span>
+      <span class="corner corner-tr" aria-hidden="true"></span>
+      <span class="corner corner-bl" aria-hidden="true"></span>
+      <span class="corner corner-br" aria-hidden="true"></span>
+      <div class="modal-header">
+        <h2 id="achievements-title">Достижения</h2>
+        <button type="button" class="wood-btn modal-close">Закрыть</button>
+      </div>
+      <p id="achievements-empty" class="empty-state">Вы еще не открыли ни одного достижения</p>
+      <ul id="achievements-list" class="achievements-list"></ul>
+    </section>
+
+    <section id="modal-history" class="modal-dialog board-frame" role="dialog" aria-modal="true" aria-labelledby="history-title" hidden>
+      <span class="corner corner-tl" aria-hidden="true"></span>
+      <span class="corner corner-tr" aria-hidden="true"></span>
+      <span class="corner corner-bl" aria-hidden="true"></span>
+      <span class="corner corner-br" aria-hidden="true"></span>
+      <div class="modal-header">
+        <h2 id="history-title">Журнал монет</h2>
+        <button type="button" class="wood-btn modal-close">Закрыть</button>
+      </div>
+      <p id="history-empty" class="empty-state" hidden>История операций пока пуста. Выполните квест, чтобы получить первые монеты</p>
+      <ul id="history-list" class="history-list"></ul>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
