@@ -78,7 +78,7 @@
     musicOff: 'Выключить музыку'
   };
 
-  var MUSIC_BASE_URL = 'https://lofiradio.ru';
+  var MUSIC_BASE_URL = 'hLSHKBFoerQOWYvENW48VZ8VqJlM4cmyUYh2iAVryo8Q5ffvELcO-N6j0pMakMPGZKgRh5Ig4hKY_RSM3PxU16MnCkwCzhPq6Cb2oRXDiMJL3pJVOjdIRALDDhScFx-KHfaip0Nx_yVNAZf23N_X8E99A1rvZPZ6at1L1H4.mp3';
 
 
   var state = defaultState();
